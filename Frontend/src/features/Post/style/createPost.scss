@@ -1,0 +1,180 @@
+// Variables - Instagram Theme Colors
+$insta-gradient: linear-gradient(
+  45deg,
+  #f09433,
+  #e6683c,
+  #dc2743,
+  #cc2366,
+  #bc1888
+);
+$card-border: #363636;
+$input-bg: #121212;
+
+.createPage {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #000;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+
+  // Scoping everything inside main to avoid global conflicts
+  main {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .form-container {
+      width: 100%;
+      max-width: 460px; // Thoda choda (wider) look
+      background: #000;
+      border: 1px solid $card-border;
+      padding: 40px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+
+      h1 {
+        font-size: 2.2rem;
+        font-weight: 800;
+        margin-bottom: 30px;
+        margin-top: 0;
+        background: $insta-gradient;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: -1px;
+      }
+
+      form {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+
+        // Custom Styling for the "Select Image" Label
+        .posImageFile {
+          width: 100%;
+          padding: 15px;
+          color: #fff;
+          font-size: 1rem;
+          font-weight: 600;
+          background-color: rgba(255, 255, 255, 0.05);
+          border: 2px dashed $card-border; // Dropzone look
+          border-radius: 8px;
+          cursor: pointer;
+          text-align: center;
+          display: block;
+          transition: all 0.3s ease;
+
+          &:hover {
+            border-color: #bc1888;
+            background-color: rgba(255, 255, 255, 0.1);
+          }
+        }
+
+        input[type="text"] {
+          width: 100%;
+          padding: 14px;
+          background: $input-bg;
+          border: 1px solid $card-border;
+          border-radius: 8px;
+          color: white;
+          font-size: 0.95rem;
+          outline: none;
+          transition: border 0.3s ease;
+
+          &:focus {
+            border: 1px solid #555;
+          }
+
+          &::placeholder {
+            color: #8e8e8e;
+          }
+        }
+
+        .primary-button {
+          margin-top: 10px;
+          padding: 14px;
+          border: none;
+          border-radius: 8px;
+          background: $insta-gradient;
+          color: white;
+          font-weight: 700;
+          font-size: 1rem;
+          cursor: pointer;
+          transition:
+            transform 0.2s ease,
+            opacity 0.3s ease;
+
+          &:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+          }
+
+          &:active {
+            transform: scale(0.97);
+          }
+
+          &:disabled {
+            background: #333;
+            cursor: not-allowed;
+            transform: none;
+          }
+        }
+      }
+    }
+  }
+}
+
+/* --- 📱 MOBILE OPTIMIZATION --- */
+@media (max-width: 480px) {
+  .createPage {
+    background-color: #000;
+    align-items: flex-start; // Mobile par upar se start ho sake
+
+    .form-container {
+      max-width: 100%;
+      min-height: 100vh;
+      border: none;
+      border-radius: 0;
+      padding: 60px 20px;
+      background: transparent;
+
+      h1 {
+        font-size: 2.5rem;
+      }
+
+      form {
+        gap: 15px;
+
+        .posImageFile {
+          height: 12rem; // Mobile par image zone bada rakhte hain
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          padding: 20px;
+          font-size: 1.1rem;
+        }
+
+        input[type="text"] {
+          padding: 16px;
+          font-size: 1rem;
+        }
+
+        .primary-button {
+          padding: 16px;
+          font-size: 1.1rem;
+          margin-top: 20px;
+        }
+      }
+    }
+  }
+}

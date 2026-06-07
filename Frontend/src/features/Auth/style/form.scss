@@ -1,0 +1,260 @@
+@use "../../../assets/scss/abstracts" as *;
+
+/* ========================================
+   AUTH PAGES - Login & Register
+   Premium Split-Screen Layout
+   ======================================== */
+
+.auth-page {
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  background-color: $color-bg-primary;
+  overflow: hidden;
+
+  // ========================
+  // LEFT SIDE - Visual/Image
+  // ========================
+  .auth-visual {
+    display: none; // Hidden on mobile
+    flex: 1;
+    background: $color-bg-secondary;
+    position: relative;
+    overflow: hidden;
+
+    @include respond-to("lg") {
+      @include flex-center;
+      background: linear-gradient(135deg, rgba(225, 48, 108, 0.1) 0%, rgba(247, 119, 55, 0.1) 100%);
+    }
+
+    .phones-container {
+      position: relative;
+      width: 454px;
+      height: 618px;
+      background-image: url("https://static.cdninstagram.com/images/instagram/xig/homepage/phones/home-phones.png?__makehaste_cache_breaker=HOgRclNOosk");
+      background-size: 468px 634px;
+      background-position: -46px 0;
+      animation: float 6s ease-in-out infinite;
+
+      .screenshot {
+        position: absolute;
+        top: 27px;
+        right: 21px;
+        width: 250px;
+        height: 538px;
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          border-radius: 20px;
+          animation: fadeTransition 5s infinite;
+        }
+      }
+    }
+  }
+
+  // ========================
+  // RIGHT SIDE - Form Container
+  // ========================
+  .auth-content {
+    flex: 1;
+    @include flex-center;
+    padding: $spacing-2xl;
+    position: relative;
+    z-index: 10;
+
+    @include respond-to("lg") {
+      max-width: 50%;
+    }
+
+    @include respond-until("md") {
+      padding: $spacing-xl $spacing-md;
+    }
+  }
+
+  .form-container {
+    width: 100%;
+    max-width: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: slideInUp $transition-slow ease-out;
+
+    // Instagram style box
+    .box {
+      width: 100%;
+      background: $color-bg-primary;
+      border: 1px solid $color-bg-tertiary;
+      padding: $spacing-2xl $spacing-xl;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border-radius: 1px; // Instagram uses sharp corners for auth
+      margin-bottom: $spacing-md;
+
+      @include respond-until("md") {
+        border: none;
+        padding: 0;
+        background: transparent;
+      }
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-family: 'Instagram Sans', "Billabong", "Great Vibes", cursive;
+      margin-bottom: $spacing-2xl;
+      line-height: 1;
+      background: $gradient-instagram;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 1px;
+      text-align: center;
+    }
+
+    h2 {
+      @include body-md;
+      font-weight: $font-weight-semibold;
+      color: $color-text-secondary;
+      text-align: center;
+      margin-bottom: $spacing-lg;
+    }
+
+    form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-sm;
+
+      input {
+        width: 100%;
+        padding: 10px $spacing-sm;
+        background: rgba(255, 255, 255, 0.05); // Very subtle light bg
+        border: 1px solid $color-bg-tertiary;
+        border-radius: $radius-sm;
+        color: $color-text-primary;
+        font-size: 12px;
+        outline: none;
+        transition: $transition-all;
+
+        &:focus {
+          border-color: rgba(255, 255, 255, 0.2);
+          background: transparent;
+        }
+
+        &::placeholder {
+          color: $color-text-tertiary;
+        }
+      }
+
+      .primary-button {
+        @include button-base;
+        margin-top: $spacing-md;
+        width: 100%;
+        padding: $spacing-sm;
+        border-radius: $radius-md;
+        background: $color-info; // Instagram uses blue for login
+        color: white;
+        font-weight: $font-weight-semibold;
+        font-size: $font-size-sm;
+        transition: $transition-all;
+
+        &:hover {
+          background: darken(#0084ff, 10%);
+        }
+
+        &:disabled {
+          background: rgba(0, 132, 255, 0.3);
+          color: rgba(255, 255, 255, 0.5);
+          cursor: not-allowed;
+        }
+      }
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      margin: $spacing-xl 0;
+      color: $color-text-tertiary;
+      font-size: 13px;
+      font-weight: $font-weight-semibold;
+      text-transform: uppercase;
+
+      &::before,
+      &::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: $color-bg-tertiary;
+      }
+
+      span {
+        padding: 0 $spacing-lg;
+      }
+    }
+
+    .redirect-box {
+      width: 100%;
+      background: $color-bg-primary;
+      border: 1px solid $color-bg-tertiary;
+      padding: $spacing-lg;
+      text-align: center;
+      border-radius: 1px;
+
+      @include respond-until("md") {
+        border: none;
+        background: transparent;
+      }
+
+      p {
+        @include body-sm;
+        color: $color-text-primary;
+
+        a {
+          color: $color-info;
+          text-decoration: none;
+          font-weight: $font-weight-semibold;
+          margin-left: $spacing-xs;
+
+          &:hover {
+            text-decoration: underline;
+          }
+        }
+      }
+    }
+
+    .get-app {
+      margin-top: $spacing-xl;
+      text-align: center;
+
+      p {
+        @include body-sm;
+        color: $color-text-primary;
+        margin-bottom: $spacing-md;
+      }
+
+      .app-links {
+        display: flex;
+        justify-content: center;
+        gap: $spacing-md;
+
+        img {
+          height: 40px;
+          cursor: pointer;
+        }
+      }
+    }
+  }
+}
+
+// Animations
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes fadeTransition {
+  0%, 20% { opacity: 1; }
+  25%, 100% { opacity: 0; }
+}

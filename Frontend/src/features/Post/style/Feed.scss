@@ -1,0 +1,352 @@
+/* ========================================
+   FEED PAGE - Premium Social Media Feed
+   Modern Posts, Smooth Interactions
+   ======================================== */
+
+@use "../../../assets/scss/abstracts" as *;
+
+// ==========================================
+// 1. MAIN FEED WRAPPER
+// ==========================================
+
+.feed-page-wrapper {
+  width: 100%;
+  background: $color-bg-primary;
+  min-height: 100vh;
+  display: flex;
+}
+
+.feed-main-content {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex: 1;
+  padding: $spacing-xl 0;
+  gap: $spacing-4xl;
+  max-width: 1000px;
+  margin: 0 auto;
+
+  @include respond-until("lg") {
+    gap: $spacing-xl;
+  }
+
+  @include respond-until("md") {
+    padding: 0;
+    gap: 0;
+    flex-direction: column;
+  }
+}
+
+.feedContainer {
+  width: 100%;
+  max-width: 470px;
+  display: flex;
+  flex-direction: column;
+
+  @include respond-until("md") {
+    max-width: 100%;
+  }
+
+  // ========================
+  // Feed Column
+  // ========================
+  .feed {
+    width: 100%;
+    max-width: 470px; // Instagram standard feed width
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-2xl;
+
+    @include respond-until("md") {
+      max-width: 100%;
+      gap: 0;
+    }
+
+    // ========================
+    // Posts Container
+    // ========================
+    .posts {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-2xl;
+      padding-bottom: $spacing-5xl;
+
+      @include respond-until("md") {
+        gap: $spacing-md;
+        padding-bottom: 80px; // space for bottom nav
+      }
+
+      // ========================
+      // Individual Post Card
+      // ========================
+      .post {
+        width: 100%;
+        background: $color-bg-primary;
+        border-bottom: 1px solid $color-bg-tertiary;
+        padding-bottom: $spacing-lg;
+        transition: $transition-all;
+        animation: slideInUp $transition-slow ease-out;
+
+        @include respond-until("md") {
+          border-bottom: none;
+          padding-bottom: $spacing-md;
+        }
+
+        // ========================
+        // Post Header (User Info)
+        // ========================
+        nav {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: $spacing-sm 0 $spacing-md 0;
+          background: transparent;
+
+          @include respond-until("md") {
+            padding: $spacing-md;
+          }
+
+          // User Details
+          .user-details {
+            @include flex-start;
+            gap: $spacing-sm;
+            cursor: pointer;
+
+            .profile-img {
+              position: relative;
+              width: 32px;
+              height: 32px;
+              border-radius: $radius-full;
+              overflow: hidden;
+              flex-shrink: 0;
+              background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+              padding: 2px;
+
+              img {
+                width: 100%;
+                height: 100%;
+                border-radius: $radius-full;
+                object-fit: cover;
+                border: 2px solid $color-bg-primary;
+              }
+            }
+
+            .username {
+              display: flex;
+              flex-direction: column;
+
+              .small1 {
+                @include body-sm;
+                font-weight: $font-weight-semibold;
+                color: $color-text-primary;
+
+                &:hover {
+                  color: $color-text-secondary;
+                }
+              }
+
+              .small2 {
+                font-size: 12px;
+                color: $color-text-secondary;
+              }
+            }
+          }
+
+          // More Options Button
+          button {
+            @include button-icon(32px);
+            color: $color-text-primary;
+          }
+        }
+
+        // ========================
+        // Post Image Container
+        // ========================
+        .post-img {
+          position: relative;
+          width: 100%;
+          border-radius: 4px;
+          border: 1px solid $color-bg-tertiary;
+          background: $color-bg-secondary;
+          overflow: hidden;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          @include respond-until("md") {
+            border-radius: 0;
+            border-left: none;
+            border-right: none;
+          }
+
+          img {
+            width: 100%;
+            max-height: 585px;
+            object-fit: cover;
+            display: block;
+          }
+
+          .heart-overlay {
+            @include absolute-center;
+            width: 100px;
+            height: 100px;
+            pointer-events: none;
+            z-index: 15;
+            animation: likeHeart 0.8s ease-in-out forwards;
+
+            svg {
+              width: 100%;
+              height: 100%;
+              filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+            }
+          }
+        }
+
+        // ========================
+        // Post Actions Bar
+        // ========================
+        .icons {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: $spacing-md 0;
+
+          @include respond-until("md") {
+            padding: $spacing-sm $spacing-md;
+          }
+
+          .left-icons, .right-icons {
+            @include flex-start;
+            gap: $spacing-md;
+
+            button {
+              @include button-icon(32px);
+              color: $color-text-primary;
+
+              &:hover {
+                color: $color-text-secondary;
+                transform: scale(1.05);
+              }
+
+              &.like-btn.liked {
+                color: $color-error;
+                animation: popIn 0.3s ease-out;
+
+                svg {
+                  fill: $color-error;
+                }
+              }
+            }
+          }
+        }
+
+        // ========================
+        // Post Caption & Likes
+        // ========================
+        .caption {
+          padding: 0;
+          @include body-sm;
+          color: $color-text-primary;
+          word-break: break-word;
+
+          @include respond-until("md") {
+            padding: 0 $spacing-md;
+          }
+
+          .likes-count {
+            font-weight: $font-weight-semibold;
+            margin-bottom: $spacing-xs;
+            display: block;
+          }
+
+          .caption-text {
+            .username {
+              font-weight: $font-weight-semibold;
+              margin-right: $spacing-sm;
+              cursor: pointer;
+            }
+          }
+
+          .view-comments {
+            color: $color-text-secondary;
+            margin-top: $spacing-sm;
+            cursor: pointer;
+            display: block;
+          }
+        }
+      }
+    }
+  }
+}
+
+.sidebar-right {
+  display: none; // default hidden on small screens
+  width: 320px;
+  flex-shrink: 0;
+  margin-top: $spacing-2xl;
+
+  @include respond-to("lg") {
+    display: block; // show on large screens
+  }
+}
+
+// ==========================================
+// LOADING SKELETON
+// ==========================================
+
+.post-skeleton {
+  width: 100%;
+  margin-bottom: $spacing-xl;
+
+  nav {
+    display: flex;
+    align-items: center;
+    padding: $spacing-md 0;
+    gap: $spacing-md;
+
+    .profile-img {
+      width: 32px;
+      height: 32px;
+      border-radius: $radius-full;
+      @include loading-skeleton;
+    }
+
+    .username {
+      width: 120px;
+      height: 14px;
+      border-radius: 4px;
+      @include loading-skeleton;
+    }
+  }
+
+  .post-img {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 4px;
+    @include loading-skeleton;
+  }
+}
+
+// ==========================================
+// EMPTY STATE
+// ==========================================
+
+.feed-empty {
+  @include flex-column-center;
+  min-height: 50vh;
+  gap: $spacing-lg;
+
+  svg {
+    width: 64px;
+    height: 64px;
+    color: $color-text-tertiary;
+  }
+
+  p {
+    @include body-lg;
+    color: $color-text-secondary;
+    text-align: center;
+  }
+}

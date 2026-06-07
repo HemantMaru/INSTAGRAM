@@ -1,0 +1,628 @@
+/* ========================================
+   REELS PAGE - Cinematic Video Experience
+   Premium Vertical Video Player
+   ======================================== */
+
+@use "../../../assets/scss/abstracts" as *;
+
+// ==========================================
+// 1. REELS PAGE CONTAINER
+// ==========================================
+
+.MenuReelWrapper {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: $color-bg-primary;
+}
+
+.reels-page {
+  position: relative;
+  height: 100vh;
+  flex: 1;
+  background: $color-bg-primary;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+
+  // Hide scrollbar but allow scrolling
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @include respond-until("md") {
+    scroll-snap-type: none;
+  }
+}
+
+// ==========================================
+// 2. REEL CONTAINER - Each vertical video
+// ==========================================
+
+.reel-container {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $color-bg-primary;
+  overflow: hidden;
+
+  @include respond-to("lg") {
+    gap: $spacing-3xl;
+  }
+
+  @include respond-until("md") {
+    gap: 0;
+  }
+
+  // Loading state
+  &.loading {
+    opacity: 0.5;
+  }
+}
+
+// ==========================================
+// 3. REEL CARD - Video player
+// ==========================================
+
+.reel-card {
+  position: relative;
+  width: 400px;
+  height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;
+  border-radius: $radius-xl;
+  background: $color-bg-secondary;
+  box-shadow: $shadow-2xl;
+  aspect-ratio: 9 / 16;
+  will-change: transform;
+
+  @include respond-to("lg") {
+    max-height: 90vh;
+  }
+
+  @include respond-until("md") {
+    width: 100%;
+    height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  // Hover effect on desktop
+  &:hover {
+    @include respond-to("lg") {
+      transform: scale(1.02);
+      box-shadow: 0 0 40px rgba($color-primary, 0.2);
+    }
+  }
+}
+
+// ==========================================
+// 4. REEL VIDEO ELEMENT
+// ==========================================
+
+.reel-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  background: $color-bg-primary;
+
+  // Smooth video transitions
+  transition: filter $transition-base ease-out;
+
+  &.paused {
+    filter: brightness(0.8);
+  }
+}
+
+// ==========================================
+// 5. GRADIENT OVERLAYS
+// ==========================================
+
+.reel-overlay-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 150px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), transparent);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.reel-overlay-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 200px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  pointer-events: none;
+  z-index: 5;
+}
+
+// ==========================================
+// 6. TOP NAVIGATION BAR
+// ==========================================
+
+.nav-reels {
+  position: absolute;
+  top: $spacing-md;
+  left: $spacing-md;
+  right: $spacing-md;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: $color-text-primary;
+  z-index: 20;
+  padding: $spacing-sm;
+  animation: slideInDown $transition-base ease-out;
+
+  h2 {
+    @include heading-sm;
+    margin: 0;
+    font-weight: $font-weight-bold;
+  }
+
+  @include respond-until("md") {
+    top: $spacing-sm;
+    left: $spacing-sm;
+    right: $spacing-sm;
+
+    h2 {
+      font-size: $font-size-lg;
+    }
+  }
+}
+
+// Navigation buttons
+.nav-btn {
+  @include button-icon;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-full;
+  color: white;
+  transition: $transition-all;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.6);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+// ==========================================
+// 7. MAIN OVERLAY - User info + engagement
+// ==========================================
+
+.reel-overlay {
+  position: absolute;
+  bottom: $spacing-2xl;
+  left: 0;
+  right: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: $spacing-lg;
+  color: $color-text-primary;
+  z-index: 10;
+  animation: slideInUp $transition-slow ease-out;
+
+  @include respond-until("md") {
+    bottom: $spacing-xl;
+    padding: $spacing-md;
+  }
+}
+
+// ==========================================
+// 8. REEL USER INFO SECTION
+// ==========================================
+
+.reelUserInfo {
+  @include flex-start;
+  gap: $spacing-md;
+  max-width: 70%;
+
+  @include respond-until("md") {
+    gap: $spacing-sm;
+    max-width: 80%;
+  }
+}
+
+.ProfImg {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  border-radius: $radius-full;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: $transition-all;
+
+  &:hover {
+    border-color: $color-primary;
+    transform: scale(1.1);
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  @include respond-until("md") {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.reel-info {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  min-width: 0;
+
+  .username {
+    @include heading-xs;
+    font-weight: $font-weight-semibold;
+    margin: 0;
+    @include text-truncate;
+
+    @include respond-until("md") {
+      font-size: $font-size-base;
+    }
+  }
+
+  .caption {
+    @include body-sm;
+    color: $color-text-secondary;
+    @include text-clamp(2);
+
+    @include respond-until("md") {
+      font-size: $font-size-xs;
+      display: none;
+    }
+  }
+}
+
+// ==========================================
+// 9. MUTE BUTTON
+// ==========================================
+
+.mute-btn {
+  @include button-icon;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+  width: 44px;
+  height: 44px;
+  border-radius: $radius-md;
+  color: white;
+  transition: $transition-all;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
+
+  svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.6);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  &.unmuted {
+    color: $color-primary;
+  }
+
+  @include respond-until("md") {
+    width: 40px;
+    height: 40px;
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+}
+
+// ==========================================
+// 10. ACTION BAR - Engagement buttons
+// ==========================================
+
+.action-bar {
+  position: absolute;
+  right: $spacing-lg;
+  bottom: $spacing-2xl;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: $spacing-2xl;
+  z-index: 20;
+  animation: slideInRight $transition-slow ease-out;
+
+  @include respond-until("md") {
+    bottom: auto;
+    top: 50%;
+    right: $spacing-md;
+    gap: $spacing-lg;
+    transform: translateY(-50%);
+  }
+}
+
+// Action button base
+.action-btn {
+  @include flex-column-center;
+  gap: $spacing-xs;
+  background: transparent;
+  border: none;
+  color: $color-text-primary;
+  cursor: pointer;
+  transition: $transition-all;
+  font-size: $font-size-xs;
+  min-width: 50px;
+
+  svg {
+    width: 28px;
+    height: 28px;
+    transition: $transition-transform;
+  }
+
+  span {
+    font-weight: $font-weight-semibold;
+    font-size: $font-size-xs;
+  }
+
+  &:hover {
+    svg {
+      transform: scale(1.15);
+    }
+  }
+
+  &:active {
+    svg {
+      transform: scale(0.9);
+    }
+  }
+
+  @include respond-until("md") {
+    svg {
+      width: 24px;
+      height: 24px;
+    }
+  }
+}
+
+// Like button
+.like-btn {
+  &:hover svg {
+    color: $color-primary;
+    filter: drop-shadow(0 0 10px rgba($color-primary, 0.4));
+  }
+
+  &.liked {
+    color: $color-primary;
+    animation: heartBeat $transition-slow ease-out;
+
+    svg {
+      fill: $color-primary;
+      color: $color-primary;
+    }
+  }
+}
+
+// Comment button
+.comment-btn {
+  &:hover svg {
+    color: $color-primary;
+  }
+}
+
+// Share button
+.share-btn {
+  &:hover svg {
+    color: $color-primary;
+    transform: rotate(10deg);
+  }
+}
+
+// Save button
+.save-btn {
+  &:hover svg {
+    color: $color-primary;
+  }
+
+  &.saved {
+    color: $color-primary;
+
+    svg {
+      fill: $color-primary;
+    }
+  }
+}
+
+// ==========================================
+// 11. PROGRESS INDICATOR
+// ==========================================
+
+.reel-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  z-index: 25;
+  overflow: hidden;
+
+  .progress-bar {
+    height: 100%;
+    background: $gradient-primary;
+    width: 0%;
+    transition: width $transition-fast linear;
+  }
+}
+
+// ==========================================
+// 12. FLOATING COMMENT BUTTON
+// ==========================================
+
+.floating-comment-btn {
+  position: fixed;
+  bottom: $spacing-xl;
+  right: $spacing-lg;
+  width: 56px;
+  height: 56px;
+  border-radius: $radius-full;
+  background: $gradient-primary;
+  color: white;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: $shadow-lg;
+  z-index: $z-fixed;
+  transition: $transition-all;
+
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  &:hover {
+    transform: scale(1.1);
+    box-shadow: $shadow-2xl;
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  @include respond-until("md") {
+    bottom: $spacing-lg;
+    right: $spacing-md;
+    width: 50px;
+    height: 50px;
+  }
+}
+
+// ==========================================
+// 13. MOBILE RESPONSIVE
+// ==========================================
+
+@include respond-until("md") {
+  .MenuReelWrapper {
+    gap: 0;
+    height: 100vh;
+  }
+
+  .reel-container {
+    scroll-snap-type: none;
+  }
+
+  .reel-card {
+    margin: 0;
+    height: 100vh;
+    max-height: 100vh;
+  }
+
+  .action-bar {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    height: auto;
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    padding: $spacing-md;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    gap: $spacing-md;
+    transform: none;
+    animation: slideInUp $transition-slow ease-out;
+
+    .action-btn {
+      min-width: auto;
+
+      span {
+        display: none;
+      }
+    }
+  }
+
+  .reel-overlay {
+    bottom: $spacing-3xl;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .floating-comment-btn {
+    display: none;
+  }
+}
+
+// ==========================================
+// 14. SKELETON LOADING
+// ==========================================
+
+.reel-skeleton {
+  width: 100%;
+  height: 100%;
+  @include loading-skeleton;
+}
+
+// ==========================================
+// 15. EMPTY STATE
+// ==========================================
+
+.reels-empty {
+  @include flex-column-center;
+  height: 100vh;
+  width: 100%;
+  gap: $spacing-lg;
+
+  svg {
+    width: 80px;
+    height: 80px;
+    opacity: 0.5;
+  }
+
+  p {
+    @include body-lg;
+    color: $color-text-secondary;
+    text-align: center;
+  }
+}
+@media (max-width: 400px) {
+  .action-bar {
+    right: 10px;
+  }
+}

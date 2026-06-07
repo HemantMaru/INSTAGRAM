@@ -1,0 +1,326 @@
+// ==========================================
+// MIXINS - Reusable Styles
+// ==========================================
+
+@use "variables" as *;
+
+// Flexbox Utilities
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@mixin flex-start {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+@mixin flex-end {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+@mixin flex-column-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+// Grid Utilities
+@mixin grid-center($columns: auto, $gap: $spacing-md) {
+  display: grid;
+  grid-template-columns: $columns;
+  gap: $gap;
+  place-items: center;
+}
+
+// Absolute Positioning
+@mixin absolute-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@mixin absolute-cover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@mixin absolute-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+// Text Utilities
+@mixin text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin text-clamp($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@mixin text-gradient($gradient) {
+  background: $gradient;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+// Typography Presets
+@mixin heading-xl {
+  font-size: $font-size-5xl;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-tight;
+  letter-spacing: $letter-spacing-tight;
+}
+
+@mixin heading-lg {
+  font-size: $font-size-4xl;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-tight;
+  letter-spacing: $letter-spacing-tight;
+}
+
+@mixin heading-md {
+  font-size: $font-size-3xl;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-tight;
+}
+
+@mixin heading-sm {
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+}
+
+@mixin heading-xs {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-normal;
+}
+
+@mixin body-lg {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-relaxed;
+}
+
+@mixin body-md {
+  font-size: $font-size-base;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-normal;
+}
+
+@mixin body-sm {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-normal;
+}
+
+@mixin label-md {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  letter-spacing: $letter-spacing-wide;
+  text-transform: uppercase;
+}
+
+// Visual Utilities
+@mixin overlay {
+  position: relative;
+
+  &::before {
+    content: "";
+    @include absolute-overlay;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: inherit;
+  }
+}
+
+@mixin glass-effect {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@mixin loading-skeleton {
+  background: linear-gradient(
+    90deg,
+    $color-bg-tertiary 25%,
+    $color-bg-hover 50%,
+    $color-bg-tertiary 75%
+  );
+  background-size: 200% 100%;
+  animation: loading 2s infinite;
+}
+
+// Button Styles
+@mixin button-reset {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+@mixin button-base {
+  @include button-reset;
+  @include flex-center;
+  gap: $spacing-sm;
+  padding: $spacing-md $spacing-lg;
+  border-radius: $radius-md;
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-sm;
+  transition: $transition-all;
+  white-space: nowrap;
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+@mixin button-primary {
+  @include button-base;
+  background: $color-primary;
+  color: white;
+
+  &:hover {
+    background: $color-primary-dark;
+    box-shadow: $shadow-glow;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@mixin button-secondary {
+  @include button-base;
+  background: transparent;
+  border: 1px solid $color-text-secondary;
+  color: $color-text-primary;
+
+  &:hover {
+    background: $color-bg-hover;
+    border-color: $color-text-primary;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@mixin button-ghost {
+  @include button-reset;
+  padding: $spacing-md;
+  border-radius: $radius-md;
+  color: $color-text-primary;
+  transition: $transition-all;
+
+  &:hover {
+    background: $color-bg-hover;
+  }
+}
+
+@mixin button-icon($size: 40px) {
+  @include button-reset;
+  @include flex-center;
+  width: $size;
+  height: $size;
+  border-radius: $radius-md;
+  color: $color-text-primary;
+  transition: $transition-all;
+  background: transparent;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-bg-hover;
+    transform: scale(1.05);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  svg,
+  i {
+    width: calc(#{$size} * 0.5);
+    height: calc(#{$size} * 0.5);
+    display: block;
+  }
+}
+
+@mixin button-text {
+  @include button-reset;
+  color: $color-primary;
+  padding: $spacing-sm;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  cursor: pointer;
+  transition: $transition-colors;
+
+  &:hover {
+    color: $color-primary-light;
+  }
+}
+
+// Input Styles
+@mixin input-base {
+  width: 100%;
+  padding: $spacing-md;
+  font-size: $font-size-base;
+  font-family: $font-family-primary;
+  border: 1px solid $color-text-tertiary;
+  border-radius: $radius-md;
+  background: $color-bg-secondary;
+  color: $color-text-primary;
+  transition: $transition-all;
+
+  &::placeholder {
+    color: $color-text-tertiary;
+  }
+
+  &:hover {
+    border-color: $color-text-secondary;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $color-primary;
+    box-shadow: 0 0 0 3px rgba(225, 48, 108, 0.1);
+  }
+
+  &:disabled {
+    background: $color-bg-tertiary;
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}

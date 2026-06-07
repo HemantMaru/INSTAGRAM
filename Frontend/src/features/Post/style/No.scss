@@ -1,0 +1,138 @@
+@use "../../../assets/scss/abstracts" as *;
+
+.no {
+  width: 100%;
+
+  .suggestion-sidebar {
+    width: 100%;
+    color: $color-text-primary;
+    padding: $spacing-md 0;
+  }
+
+  // Profile top
+  .profile-top {
+    display: flex;
+    align-items: center;
+    margin-bottom: $spacing-2xl;
+
+    img {
+      width: 44px;
+      height: 44px;
+      border-radius: $radius-full;
+      object-fit: cover;
+      cursor: pointer;
+    }
+
+    .profile-info {
+      margin-left: $spacing-md;
+      flex: 1;
+
+      h4 {
+        @include body-sm;
+        font-weight: $font-weight-semibold;
+        cursor: pointer;
+
+        &:hover {
+          color: $color-text-secondary;
+        }
+      }
+
+      p {
+        @include body-sm;
+        color: $color-text-secondary;
+      }
+    }
+
+    .switch {
+      @include button-text;
+      font-size: 12px;
+    }
+  }
+
+  // Suggested header
+  .suggest-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: $spacing-lg;
+
+    span {
+      @include body-sm;
+      font-weight: $font-weight-semibold;
+      color: $color-text-secondary;
+    }
+
+    .see-all {
+      @include button-text;
+      color: $color-text-primary;
+      font-size: 12px;
+
+      &:hover {
+        color: $color-text-secondary;
+      }
+    }
+  }
+
+  // User item
+  .suggest-user {
+    display: flex;
+    align-items: center;
+    margin-bottom: $spacing-md;
+    padding: $spacing-xs 0;
+
+    img {
+      width: 44px;
+      height: 44px;
+      border-radius: $radius-full;
+      object-fit: cover;
+      cursor: pointer;
+    }
+
+    .user-info {
+      flex: 1;
+      margin-left: $spacing-md;
+      overflow: hidden;
+
+      h5 {
+        @include body-sm;
+        font-weight: $font-weight-semibold;
+        cursor: pointer;
+        @include text-truncate;
+
+        &:hover {
+          color: $color-text-secondary;
+        }
+      }
+
+      p {
+        font-size: 12px;
+        color: $color-text-secondary;
+        @include text-truncate;
+      }
+    }
+
+    button {
+      @include button-text;
+      font-size: 12px;
+    }
+  }
+
+  // Footer
+  .footer-links {
+    margin-top: $spacing-3xl;
+    
+    p {
+      font-size: 12px;
+      color: $color-text-tertiary;
+      line-height: $line-height-relaxed;
+      word-spacing: 2px;
+    }
+
+    span {
+      display: block;
+      margin-top: $spacing-lg;
+      font-size: 12px;
+      color: $color-text-tertiary;
+      text-transform: uppercase;
+    }
+  }
+}

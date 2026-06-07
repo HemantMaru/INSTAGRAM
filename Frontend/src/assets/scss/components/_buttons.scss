@@ -1,0 +1,116 @@
+@use "../abstracts" as *;
+
+// Button Styles
+@mixin button-reset {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+@mixin button-base {
+  @include button-reset;
+  @include flex-center;
+  gap: $spacing-sm;
+  padding: $spacing-md $spacing-lg;
+  border-radius: $radius-md;
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-sm;
+  transition: $transition-all;
+  white-space: nowrap;
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+@mixin button-primary {
+  @include button-base;
+  background: $color-primary;
+  color: white;
+
+  &:hover {
+    background: $color-primary-dark;
+    box-shadow: $shadow-glow;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@mixin button-secondary {
+  @include button-base;
+  background: transparent;
+  border: 1px solid $color-text-secondary;
+  color: $color-text-primary;
+
+  &:hover {
+    background: $color-bg-hover;
+    border-color: $color-text-primary;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@mixin button-ghost {
+  @include button-reset;
+  padding: $spacing-md;
+  border-radius: $radius-md;
+  color: $color-text-primary;
+  transition: $transition-all;
+
+  &:hover {
+    background: $color-bg-hover;
+  }
+}
+
+// Icon button mixin (square, centered icon)
+@mixin button-icon($size: 40px) {
+  @include button-reset;
+  @include flex-center;
+  width: $size;
+  height: $size;
+  border-radius: $radius-md;
+  color: $color-text-primary;
+  transition: $transition-all;
+  background: transparent;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-bg-hover;
+    transform: scale(1.05);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  svg,
+  i {
+    width: calc(#{$size} * 0.5);
+    height: calc(#{$size} * 0.5);
+    display: block;
+  }
+}
+
+// Text-only button mixin
+@mixin button-text {
+  @include button-reset;
+  color: $color-primary;
+  padding: $spacing-sm;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  cursor: pointer;
+  transition: $transition-colors;
+
+  &:hover {
+    color: $color-primary-light;
+  }
+}

@@ -1,0 +1,99 @@
+@use "../../../assets/scss/abstracts" as *;
+
+.menu {
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  border-right: 1px solid $color-bg-tertiary;
+  background: $color-bg-primary;
+  z-index: 50;
+
+  @include respond-until("md") {
+    display: none; // Hidden on mobile, handled by FeedBottom
+  }
+
+  .parentSidebar {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: $spacing-xl $spacing-md;
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-xs;
+      width: 245px; // Instagram default width
+      height: 100%;
+
+      @include respond-until("lg") {
+        width: 72px; // Icon-only mode for tablet
+      }
+
+      a:first-child {
+        margin-bottom: $spacing-xl;
+        padding: $spacing-sm $spacing-md;
+        
+        i {
+          font-size: 28px;
+          color: $color-text-primary;
+          transition: $transition-transform;
+          
+          &:hover {
+            transform: scale(1.05);
+          }
+        }
+      }
+
+      .menu-item {
+        display: flex;
+        align-items: center;
+        gap: $spacing-lg;
+        padding: 12px $spacing-md;
+        border-radius: $radius-lg;
+        color: $color-text-primary;
+        text-decoration: none;
+        transition: $transition-all;
+        cursor: pointer;
+
+        i {
+          font-size: 24px;
+          color: $color-text-primary;
+          transition: $transition-transform;
+        }
+
+        .text {
+          @include body-md;
+          font-weight: $font-weight-regular;
+          transition: $transition-colors;
+          white-space: nowrap;
+
+          @include respond-until("lg") {
+            display: none;
+          }
+        }
+
+        &:hover {
+          background: $color-bg-hover;
+
+          i {
+            transform: scale(1.1);
+          }
+
+          .text {
+            font-weight: $font-weight-semibold;
+          }
+        }
+
+        &:active {
+          transform: scale(0.95);
+          background: $color-bg-tertiary;
+        }
+
+        // Specifically style the 'More' button to be at the bottom
+        &:nth-last-child(2) {
+          margin-top: auto;
+        }
+      }
+    }
+  }
+}

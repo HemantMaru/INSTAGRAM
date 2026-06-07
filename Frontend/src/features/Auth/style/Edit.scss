@@ -1,0 +1,162 @@
+// Variables - Instagram Colors
+$insta-gradient: linear-gradient(
+  45deg,
+  #f09433,
+  #e6683c,
+  #dc2743,
+  #cc2366,
+  #bc1888
+);
+$bg-black: #000000;
+$input-bg: #121212;
+$border-grey: #262626;
+
+// Is selector se ye styling sirf Profile Update page par chalegi
+main:has(.form-container1) {
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: $bg-black;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  padding: 20px;
+  box-sizing: border-box;
+
+  .form-container1 {
+    width: 100%;
+    max-width: 480px; // Laptop par "thoda choda" professional look
+    background: #000;
+    border: 1px solid $border-grey;
+    padding: 40px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 30px;
+      background: $insta-gradient;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-align: center;
+    }
+
+    form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+
+      // Select Image Zone
+      .posImageFile {
+        width: 100%;
+        padding: 16px;
+        background-color: rgba(255, 255, 255, 0.05);
+        border: 2px dashed $border-grey;
+        border-radius: 8px;
+        color: #fff;
+        font-weight: 600;
+        text-align: center;
+        cursor: pointer;
+        display: block;
+        transition: 0.3s ease;
+
+        &:hover {
+          border-color: #dc2743;
+          background-color: rgba(255, 255, 255, 0.08);
+        }
+      }
+
+      // Input Field (Bio)
+      input[type="text"] {
+        width: 100%;
+        padding: 14px;
+        background: $input-bg;
+        border: 1px solid $border-grey;
+        border-radius: 8px;
+        color: white;
+        font-size: 0.95rem;
+        outline: none;
+        transition: border 0.3s ease;
+
+        &:focus {
+          border-color: #555;
+        }
+
+        &::placeholder {
+          color: #8e8e8e;
+        }
+      }
+
+      // Submit Button
+      .primary-button {
+        margin-top: 10px;
+        padding: 14px;
+        border: none;
+        border-radius: 10px;
+        background: $insta-gradient;
+        color: white;
+        font-weight: 700;
+        font-size: 1rem;
+        cursor: pointer;
+        transition:
+          opacity 0.3s ease,
+          transform 0.2s ease;
+
+        &:hover {
+          opacity: 0.9;
+        }
+
+        &:active {
+          transform: scale(0.97);
+        }
+      }
+    }
+  }
+}
+
+/* --- 📱 Mobile Responsive Fix --- */
+@media (max-width: 480px) {
+  main:has(.form-container1) {
+    padding: 0;
+    align-items: flex-start;
+
+    .form-container1 {
+      max-width: 100%;
+      min-height: 100vh;
+      border: none;
+      border-radius: 0;
+      padding: 60px 20px;
+      background: transparent;
+
+      h1 {
+        font-size: 2.5rem;
+        margin-bottom: 40px;
+      }
+
+      form {
+        gap: 20px;
+
+        .posImageFile {
+          padding: 20px;
+        }
+
+        input[type="text"] {
+          padding: 16px;
+          font-size: 1rem;
+        }
+
+        .primary-button {
+          padding: 18px;
+          margin-top: 20px;
+        }
+      }
+    }
+  }
+}

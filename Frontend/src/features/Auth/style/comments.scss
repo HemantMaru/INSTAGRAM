@@ -1,0 +1,659 @@
+/* ========================================
+   COMMENTS MODAL - Premium Comment Interface
+   Modern, Responsive Comment System
+   ======================================== */
+
+@use "../../../assets/scss/abstracts" as *;
+
+// ==========================================
+// 1. COMMENT BACKDROP
+// ==========================================
+
+.CommentBackground {
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  width: 100vw;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: $spacing-lg;
+  z-index: $z-modal;
+  animation: backdropFadeIn $transition-slow ease-out;
+
+  @include respond-until("md") {
+    padding: 0;
+    align-items: flex-end;
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  // ========================
+  // Close Button
+  // ========================
+  .cancelComment {
+    position: absolute;
+    top: $spacing-lg;
+    right: $spacing-lg;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: $z-modal + 1;
+    transition: $transition-all;
+
+    svg {
+      width: 28px;
+      height: 28px;
+      color: $color-text-primary;
+      transition: $transition-all;
+    }
+
+    &:hover svg {
+      color: $color-primary;
+      transform: rotate(90deg);
+    }
+
+    &:active svg {
+      transform: scale(0.9);
+    }
+
+    @include respond-until("md") {
+      top: $spacing-md;
+      right: $spacing-md;
+
+      svg {
+        width: 24px;
+        height: 24px;
+      }
+    }
+  }
+}
+
+// ==========================================
+// 2. COMMENT PARENT CONTAINER
+// ==========================================
+
+.commentParent {
+  display: flex;
+  border-radius: $radius-xl;
+  overflow: hidden;
+  background: $color-bg-secondary;
+  border: 1px solid $color-bg-tertiary;
+  height: 80vh;
+  max-height: 800px;
+  width: 100%;
+  max-width: 900px;
+  box-shadow: $shadow-2xl;
+  animation: modalSlideIn $transition-slow ease-spring;
+
+  @include respond-to("lg") {
+    max-width: 800px;
+  }
+
+  @include respond-until("md") {
+    height: auto;
+    max-height: 90vh;
+    border-radius: $radius-2xl $radius-2xl 0 0;
+    flex-direction: column;
+  }
+
+  // ========================
+  // Comment Post Image
+  // ========================
+  .commentPost {
+    display: none;
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    background: $color-bg-primary;
+
+    @include respond-to("lg") {
+      display: block;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+  }
+
+  // ========================
+  // Comment Box (Main)
+  // ========================
+  .commentBox {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: $color-bg-secondary;
+    padding: $spacing-lg;
+    display: flex;
+    flex-direction: column;
+
+    @include respond-to("lg") {
+      width: 50%;
+    }
+
+    @include respond-until("md") {
+      width: 100%;
+      height: auto;
+      max-height: 85vh;
+      padding: $spacing-lg;
+      border-radius: $radius-2xl $radius-2xl 0 0;
+    }
+
+    // ========================
+    // Navigation Header
+    // ========================
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding-bottom: $spacing-lg;
+      border-bottom: 1px solid $color-bg-tertiary;
+      margin-bottom: $spacing-lg;
+      gap: $spacing-md;
+
+      @include respond-until("md") {
+        padding-bottom: $spacing-md;
+        margin-bottom: $spacing-md;
+      }
+
+      // Navigation Child (User Info)
+      .navchild {
+        display: flex;
+        align-items: center;
+        gap: $spacing-md;
+        min-width: 0;
+
+        // Profile Picture
+        .profilePic {
+          width: 44px;
+          height: 44px;
+          border-radius: $radius-full;
+          overflow: hidden;
+          flex-shrink: 0;
+          border: 2px solid $color-bg-tertiary;
+          transition: $transition-all;
+
+          &:hover {
+            border-color: $color-primary;
+            transform: scale(1.05);
+          }
+
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+          }
+
+          @include respond-until("md") {
+            width: 40px;
+            height: 40px;
+          }
+        }
+
+        // Username
+        h4 {
+          margin: 0;
+          @include heading-xs;
+          font-weight: $font-weight-semibold;
+          color: $color-text-primary;
+          @include text-truncate;
+
+          @include respond-until("md") {
+            font-size: $font-size-base;
+          }
+        }
+
+        // Star Button (Favorite)
+        .star {
+          @include button-icon;
+          background: transparent;
+          color: $color-info;
+          transition: $transition-all;
+
+          svg {
+            width: 18px;
+            height: 18px;
+          }
+
+          &:hover {
+            color: $color-warning;
+            transform: scale(1.2);
+          }
+
+          &.filled {
+            color: $color-warning;
+
+            svg {
+              fill: $color-warning;
+            }
+          }
+        }
+
+        // Dot Menu
+        .dot {
+          @include button-icon;
+          background: transparent;
+          color: $color-text-secondary;
+          transition: $transition-all;
+
+          svg {
+            width: 20px;
+            height: 20px;
+          }
+
+          &:hover {
+            color: $color-primary;
+          }
+        }
+
+        // Follow Button
+        .follow {
+          @include button-primary;
+          background: $gradient-primary;
+          color: white;
+          padding: $spacing-sm $spacing-lg;
+          font-size: $font-size-xs;
+          font-weight: $font-weight-semibold;
+          border: none;
+          transition: $transition-all;
+
+          &:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+          }
+
+          &.following {
+            background: transparent;
+            border: 1px solid $color-text-secondary;
+            color: $color-text-primary;
+
+            &:hover {
+              background: $color-bg-tertiary;
+              border-color: $color-text-primary;
+            }
+          }
+
+          @include respond-until("md") {
+            padding: $spacing-xs $spacing-md;
+            font-size: $font-size-xs;
+          }
+        }
+      }
+
+      // More Options Button
+      button {
+        @include button-icon;
+        background: transparent;
+        color: $color-text-primary;
+
+        svg {
+          width: 20px;
+          height: 20px;
+          transition: $transition-transform;
+        }
+
+        &:hover svg {
+          color: $color-primary;
+          transform: rotate(90deg);
+        }
+      }
+    }
+
+    // ========================
+    // Comments List Container
+    // ========================
+    .maincontainer {
+      flex: 1;
+      width: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-lg;
+      margin-bottom: $spacing-lg;
+
+      @include respond-until("md") {
+        gap: $spacing-md;
+        margin-bottom: $spacing-md;
+      }
+
+      // Smooth scrollbar styling
+      scrollbar-width: thin;
+      scrollbar-color: $color-bg-tertiary $color-bg-secondary;
+
+      &::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: $color-bg-tertiary;
+        border-radius: $radius-full;
+
+        &:hover {
+          background: $color-text-tertiary;
+        }
+      }
+
+      // Individual Comment
+      .commentContainer {
+        display: flex;
+        gap: $spacing-md;
+        padding-bottom: $spacing-lg;
+        border-bottom: 1px solid rgba($color-bg-tertiary, 0.5);
+        transition: $transition-all;
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        &:hover {
+          background: rgba($color-primary, 0.02);
+          border-radius: $radius-md;
+          padding: 0 $spacing-sm;
+        }
+
+        @include respond-until("md") {
+          gap: $spacing-sm;
+          padding-bottom: $spacing-md;
+        }
+
+        // Comment Avatar
+        .commentAvatar {
+          width: 36px;
+          height: 36px;
+          border-radius: $radius-full;
+          overflow: hidden;
+          flex-shrink: 0;
+          border: 1px solid $color-bg-tertiary;
+          cursor: pointer;
+          transition: $transition-all;
+
+          &:hover {
+            transform: scale(1.1);
+            border-color: $color-primary;
+          }
+
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+          }
+
+          @include respond-until("md") {
+            width: 32px;
+            height: 32px;
+          }
+        }
+
+        // Comment Content
+        .commentContent {
+          flex: 1;
+          min-width: 0;
+
+          .commentHeader {
+            @include flex-start;
+            gap: $spacing-sm;
+            margin-bottom: $spacing-xs;
+
+            .commentUser {
+              @include heading-xs;
+              font-weight: $font-weight-semibold;
+              color: $color-text-primary;
+              margin: 0;
+
+              @include respond-until("md") {
+                font-size: $font-size-sm;
+              }
+            }
+
+            .commentTime {
+              @include body-sm;
+              color: $color-text-tertiary;
+              font-size: $font-size-xs;
+
+              @include respond-until("md") {
+                font-size: $font-size-xs;
+              }
+            }
+          }
+
+          .commentText {
+            @include body-sm;
+            color: $color-text-secondary;
+            word-break: break-word;
+            line-height: $line-height-normal;
+            margin-bottom: $spacing-sm;
+
+            @include respond-until("md") {
+              font-size: $font-size-xs;
+            }
+          }
+
+          .commentActions {
+            @include flex-start;
+            gap: $spacing-lg;
+
+            button {
+              @include button-text;
+              font-size: $font-size-xs;
+              color: $color-text-tertiary;
+              padding: 0;
+
+              &:hover {
+                color: $color-primary;
+              }
+
+              &.liked {
+                color: $color-primary;
+
+                svg {
+                  fill: $color-primary;
+                  color: $color-primary;
+                }
+              }
+            }
+          }
+        }
+
+        // Comment Actions (More options)
+        .commentActions-more {
+          @include button-icon;
+          background: transparent;
+          color: $color-text-tertiary;
+
+          svg {
+            width: 16px;
+            height: 16px;
+          }
+
+          &:hover {
+            color: $color-primary;
+          }
+        }
+      }
+
+      // Nested Reply
+      .commentReply {
+        margin-left: $spacing-xl;
+        margin-top: $spacing-md;
+
+        @include respond-until("md") {
+          margin-left: $spacing-lg;
+        }
+      }
+
+      // Loading State
+      .comment-skeleton {
+        display: flex;
+        gap: $spacing-md;
+
+        .avatar {
+          width: 36px;
+          height: 36px;
+          border-radius: $radius-full;
+          @include loading-skeleton;
+        }
+
+        .content {
+          flex: 1;
+
+          .line {
+            height: 14px;
+            margin-bottom: $spacing-md;
+            border-radius: $radius-sm;
+            @include loading-skeleton;
+
+            &:last-child {
+              width: 60%;
+            }
+          }
+        }
+      }
+    }
+
+    // ========================
+    // Comment Input Section
+    // ========================
+    .commentInputContainer {
+      display: flex;
+      gap: $spacing-md;
+      align-items: flex-end;
+      border-top: 1px solid $color-bg-tertiary;
+      padding-top: $spacing-lg;
+
+      @include respond-until("md") {
+        gap: $spacing-sm;
+        padding-top: $spacing-md;
+      }
+
+      // Input Avatar
+      .inputAvatar {
+        width: 36px;
+        height: 36px;
+        border-radius: $radius-full;
+        overflow: hidden;
+        flex-shrink: 0;
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+        }
+
+        @include respond-until("md") {
+          width: 32px;
+          height: 32px;
+        }
+      }
+
+      // Input Wrapper
+      .inputWrapper {
+        flex: 1;
+        display: flex;
+        gap: $spacing-sm;
+        align-items: flex-end;
+
+        // Text Input
+        input,
+        textarea {
+          @include input-base;
+          background: $color-bg-tertiary;
+          border: 1px solid $color-bg-tertiary;
+          color: $color-text-primary;
+          padding: $spacing-md;
+          min-height: 40px;
+          max-height: 100px;
+          resize: none;
+          font-size: $font-size-sm;
+          transition: $transition-colors;
+
+          &:focus {
+            background: $color-bg-secondary;
+            border-color: $color-primary;
+            box-shadow: 0 0 0 3px rgba($color-primary, 0.1);
+          }
+
+          &::placeholder {
+            color: $color-text-tertiary;
+          }
+
+          @include respond-until("md") {
+            padding: $spacing-sm;
+            font-size: $font-size-xs;
+          }
+        }
+
+        // Emoji Button
+        .emojiBtn {
+          @include button-icon;
+          background: transparent;
+          color: $color-text-secondary;
+          font-size: $font-size-lg;
+
+          &:hover {
+            color: $color-text-primary;
+            transform: scale(1.2);
+          }
+        }
+
+        // Send Button
+        .sendBtn {
+          @include button-icon;
+          background: transparent;
+          color: $color-primary;
+          transition: $transition-all;
+
+          svg {
+            width: 20px;
+            height: 20px;
+          }
+
+          &:hover {
+            color: $color-primary-light;
+            transform: translateY(-2px);
+          }
+
+          &:disabled {
+            color: $color-text-tertiary;
+            cursor: not-allowed;
+          }
+
+          &:active {
+            transform: scale(0.9);
+          }
+        }
+      }
+    }
+  }
+}
+
+// ==========================================
+// 3. RESPONSIVE MOBILE
+// ==========================================
+
+@include respond-until("md") {
+  .CommentBackground {
+    .commentParent {
+      .commentBox {
+        .maincontainer {
+          max-height: 50vh;
+        }
+      }
+    }
+  }
+}

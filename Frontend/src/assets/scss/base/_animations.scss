@@ -1,0 +1,145 @@
+@use "../abstracts" as *;
+
+// ==========================================
+// ANIMATIONS & TRANSITIONS
+// ==========================================
+
+// 1. FADE ANIMATIONS
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+// 2. SLIDE ANIMATIONS
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+// 3. SCALE ANIMATIONS
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.3); }
+  50% { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+// 4. LIKE ANIMATION (Heart)
+@keyframes likeHeart {
+  0% { transform: scale(0.2) rotate(0deg); opacity: 0; }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.3); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.3); }
+  70% { transform: scale(1); }
+}
+
+@keyframes floatUp {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-100px) scale(0.5); }
+}
+
+// 5. LOADING ANIMATIONS
+@keyframes loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+// 6. MODAL/BACKDROP ANIMATIONS
+@keyframes backdropFadeIn {
+  from { opacity: 0; backdrop-filter: blur(0px); }
+  to { opacity: 1; backdrop-filter: blur(4px); }
+}
+
+// 7. UTILITY ANIMATION CLASSES
+.animate-fade-in { animation: fadeIn $transition-base ease-in-out; }
+.animate-fade-out { animation: fadeOut $transition-base ease-in-out; }
+.animate-slide-in-up { animation: slideInUp $transition-base ease-out; }
+.animate-pop-in { animation: popIn $transition-slow ease-spring; }
+.animate-pulse { animation: pulse $transition-slower ease-in-out infinite; }
+.animate-like-heart { animation: likeHeart $transition-slow ease-out; }
+.animate-heart-beat { animation: heartBeat 0.5s ease-in-out; }
+
+// 8. TRANSITION CLASSES
+.transition-all { transition: $transition-all; }
+.transition-colors { transition: $transition-colors; }
+.transition-transform { transition: $transition-transform; }
+.transition-opacity { transition: $transition-opacity; }
+
+// 9. HOVER STATE CLASSES
+.hover-grow {
+  transition: $transition-transform;
+  &:hover { transform: scale(1.05); }
+}
+
+.hover-shrink {
+  transition: $transition-transform;
+  &:hover { transform: scale(0.95); }
+}
+
+.hover-lift {
+  transition: all $transition-base ease-out;
+  &:hover { transform: translateY(-2px); box-shadow: $shadow-lg; }
+}
+
+.hover-glow {
+  transition: $transition-all;
+  &:hover { box-shadow: $shadow-glow-primary; }
+}
+
+// 10. SMOOTHING
+.smooth {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.gpu-accelerate {
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}

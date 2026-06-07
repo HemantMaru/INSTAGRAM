@@ -1,0 +1,72 @@
+@use "../abstracts" as *;
+
+// ==========================================
+// TYPOGRAPHY
+// ==========================================
+
+h1 {
+  @include heading-xl;
+  color: $color-text-primary;
+}
+
+h2 {
+  @include heading-lg;
+  color: $color-text-primary;
+}
+
+h3 {
+  @include heading-md;
+  color: $color-text-primary;
+}
+
+h4 {
+  @include heading-sm;
+  color: $color-text-primary;
+}
+
+h5 {
+  @include heading-xs;
+  color: $color-text-primary;
+}
+
+h6 {
+  @include label-md;
+  color: $color-text-secondary;
+}
+
+p {
+  @include body-md;
+  color: $color-text-secondary;
+
+  &.large {
+    @include body-lg;
+  }
+
+  &.small {
+    @include body-sm;
+  }
+}
+
+small {
+  @include body-sm;
+  color: $color-text-tertiary;
+}
+
+// Links
+a {
+  color: $color-primary;
+  text-decoration: none;
+  transition: $transition-colors;
+
+  &:hover {
+    color: $color-primary-light;
+  }
+
+  &:active {
+    color: $color-primary-dark;
+  }
+
+  &:visited {
+    color: $color-primary;
+  }
+}
